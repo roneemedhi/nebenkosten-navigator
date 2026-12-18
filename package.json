@@ -1,0 +1,12 @@
+{
+  "name": "nebenkosten-navigator",
+  "version": "1.0.0",
+  "description": "Free on-device check of a German Nebenkostenabrechnung with a ready objection letter.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/logic.test.js",
+    "start": "python3 -m http.server 4173"
+  },
+  "license": "MIT"
+}

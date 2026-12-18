@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nebenkosten Navigator, check your German service-charge statement</title>
+<meta name="description" content="Free, private, on-device check of a German Nebenkostenabrechnung: deadlines, non-allocable items, heating split, area and arithmetic, plus a ready objection letter in German.">
+<meta property="og:title" content="Nebenkosten Navigator">
+<meta property="og:description" content="Find the errors in your German service-charge statement before you pay. Free, no upload, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='12' width='56' height='76' rx='8' fill='%23122a3a'/%3E%3Crect x='34' y='26' width='12' height='12' fill='%23ffb454'/%3E%3Crect x='54' y='26' width='12' height='12' fill='%237ee0c3'/%3E%3Crect x='34' y='48' width='12' height='12' fill='%237ee0c3'/%3E%3Crect x='54' y='48' width='12' height='12' fill='%23ff7a66'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/styles.css">
+<script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+</head>
+<body>
+<header class="navpill">
+  <a class="brand" href="#top" aria-label="Nebenkosten Navigator home"><span class="brandmark" aria-hidden="true"></span>Nebenkosten&nbsp;Navigator</a>
+  <nav aria-label="Sections">
+    <a href="#check" data-i18n="navCheck">Check</a>
+    <a href="#how" data-i18n="navHow">How it works</a>
+    <a href="#letter" data-i18n="navLetter">Objection letter</a>
+  </nav>
+  <div class="navtools">
+    <button id="langToggle" class="chip" type="button" aria-label="Switch language">DE</button>
+    <button id="themeToggle" class="chip" type="button" aria-label="Toggle dark or light theme">◐</button>
+    <a class="cta small" href="#check" data-i18n="navCta">Check mine, free</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="eyebrow">Germany · tenants · annual statement</p>
+      <h1 data-i18n="h1">Your Nebenkosten bill, checked floor by floor.</h1>
+      <p class="lede" data-i18n="lede">Around half of German service-charge statements are estimated to contain errors. Enter yours in two minutes, see what is disputable in euros, and leave with a German objection letter. Nothing is uploaded.</p>
+      <div class="hero-actions">
+        <a class="cta" href="#check" data-i18n="heroCta">Start the free check</a>
+        <button id="sampleTop" class="ghost" type="button" data-i18n="sample">Try sample data</button>
+      </div>
+      <ul class="trust">
+        <li data-i18n="trust1">On-device only, no account</li>
+        <li data-i18n="trust2">Rules cited: BGB, BetrKV, HeizkostenV</li>
+        <li data-i18n="trust3">English and German</li>
+      </ul>
+    </div>
+    <div class="stage-wrap">
+      <canvas id="stage" width="720" height="560" aria-label="Interactive 3D apartment building. Drag to rotate, each lit floor is a cost category."></canvas>
+      <p class="stage-hint" data-i18n="dragHint">Drag the building. Floors light up as your checks find problems.</p>
+      <div class="score-card" role="status" aria-live="polite">
+        <span data-i18n="disputableLabel">Potentially disputable</span>
+        <strong id="heroDisputable">€0</strong>
+        <span id="heroRisk" class="risk">Risk score 0/100</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="check" class="panel">
+    <h2 data-i18n="checkH">1 · Your statement</h2>
+    <p class="muted" data-i18n="checkP">Copy the headline numbers from the letter. Leave anything you do not have blank, the checks that can run will run.</p>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend data-i18n="datesLegend">Dates and amounts</legend>
+        <div class="grid">
+          <label><span data-i18n="periodEnd">Accounting period ends</span><input type="date" id="periodEnd"></label>
+          <label><span data-i18n="received">Statement received on</span><input type="date" id="received"></label>
+          <label><span data-i18n="demanded">Back-payment demanded (€)</span><input type="number" id="demanded" min="0" step="0.01" inputmode="decimal" placeholder="640"></label>
+          <label><span data-i18n="share">Your total share (€)</span><input type="number" id="share" min="0" step="0.01" inputmode="decimal" placeholder="3120"></label>
+          <label><span data-i18n="advances">Advance payments made (€)</span><input type="number" id="advances" min="0" step="0.01" inputmode="decimal" placeholder="2400"></label>
+          <label><span data-i18n="heating">Heating and hot water share (€)</span><input type="number" id="heating" min="0" step="0.01" inputmode="decimal" placeholder="1180"></label>
+          <label><span data-i18n="consumptionPct">Heating billed by consumption (%)</span><input type="number" id="consumptionPct" min="0" max="100" step="1" inputmode="decimal" placeholder="70"></label>
+          <label class="checkline"><input type="checkbox" id="consumptionBased" checked><span data-i18n="consumptionBased">Heating is billed by measured consumption</span></label>
+          <label><span data-i18n="realArea">Real flat size (m²)</span><input type="number" id="realArea" min="0" step="0.1" inputmode="decimal" placeholder="68"></label>
+          <label><span data-i18n="billedArea">Area used in the statement (m²)</span><input type="number" id="billedArea" min="0" step="0.1" inputmode="decimal" placeholder="68"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="itemsLegend">Line items that look odd</legend>
+        <p class="muted" data-i18n="itemsP">Add any item you doubt. Administration, repairs, bank fees, vacancy costs and reserves generally cannot be passed to tenants.</p>
+        <div id="items"></div>
+        <button id="addItem" class="ghost" type="button" data-i18n="addItem">+ Add a line item</button>
+      </fieldset>
+      <div class="form-actions">
+        <button class="cta" type="submit" data-i18n="runCheck">Run the check</button>
+        <button id="sample" class="ghost" type="button" data-i18n="sample">Try sample data</button>
+        <button id="clear" class="ghost danger" type="button" data-i18n="clear">Clear</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="results" class="panel" aria-live="polite">
+    <h2 data-i18n="resultsH">2 · What we found</h2>
+    <div id="deadlines" class="deadlines"></div>
+    <div id="findings" class="findings"><p class="muted" data-i18n="noResults">Run the check and findings will appear here, each with its legal basis and euro amount.</p></div>
+    <div class="evidence">
+      <h3 data-i18n="evidenceH">Evidence to keep</h3>
+      <ul>
+        <li data-i18n="ev1">Envelope or email showing the delivery date</li>
+        <li data-i18n="ev2">Tenancy agreement pages listing agreed operating costs</li>
+        <li data-i18n="ev3">Last year's statement for comparison</li>
+        <li data-i18n="ev4">Meter readings and photos of radiators or meters</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" class="panel narrative">
+    <h2 data-i18n="howH">How the check works</h2>
+    <ol class="path">
+      <li><strong data-i18n="step1T">Deadline first</strong><span data-i18n="step1">The statement must reach you within 12 months after the accounting period ends (§ 556 Abs. 3 BGB). Late can mean no back-payment is owed.</span></li>
+      <li><strong data-i18n="step2T">Then the catalogue</strong><span data-i18n="step2">Only operating costs in § 2 BetrKV and agreed in your contract can be passed on. Administration and repairs are excluded by § 1 Abs. 2 BetrKV.</span></li>
+      <li><strong data-i18n="step3T">Heating has its own rule</strong><span data-i18n="step3">50 to 70 percent of heating costs must follow measured consumption (§ 7 HeizkostenV). If not, a 15 percent cut can apply (§ 12 HeizkostenV).</span></li>
+      <li><strong data-i18n="step4T">Finally, arithmetic</strong><span data-i18n="step4">Your share minus advances must equal the amount demanded, and the billed area must match your flat.</span></li>
+    </ol>
+    <p class="muted" data-i18n="disclaimer">Orientation only, not legal advice. For large amounts or a refusal, a Mieterverein, Verbraucherzentrale or lawyer is the right next step. You generally have 12 months from receipt to raise objections.</p>
+  </section>
+
+  <section id="letter" class="panel">
+    <h2 data-i18n="letterH">3 · Your objection letter</h2>
+    <p class="muted" data-i18n="letterP">Generated from your findings, in German by default because that is what your landlord reads. Edit before sending, keep proof of delivery.</p>
+    <textarea id="letterText" rows="16" aria-label="Objection letter text"></textarea>
+    <div class="form-actions">
+      <button id="copyLetter" class="cta" type="button" data-i18n="copy">Copy letter</button>
+      <button id="downloadLetter" class="ghost" type="button" data-i18n="download">Download .txt</button>
+      <span id="copyStatus" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
