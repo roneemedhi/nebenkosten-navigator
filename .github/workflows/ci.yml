@@ -18,5 +18,4 @@ jobs:
           node-version: 22
       - run: npm test
       - run: node --check src/app.js
-      - run: node --check src/engine.js
-      - run: node --check src/letter.js
+      - run: node --check src/logic.js
