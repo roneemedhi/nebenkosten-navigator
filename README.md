@@ -2,13 +2,8 @@
 
 Free, private, on-device check of a German service-charge statement (Nebenkostenabrechnung) for tenants in Germany. Enter the headline numbers and any doubtful line items, see the potentially disputable amount in euros with the legal basis for each finding, and generate a German objection letter (Einwendungen) to edit and send.
 
-## Live Production App
-
-https://nebenkosten.productbyronee.me
-
-## Full Executive Portfolio
-
-https://productbyronee.me
+🚀 **Live Interactive Demo:** [Launch App](https://nebenkosten.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## What it checks
 
