@@ -1,39 +1,51 @@
 # Nebenkosten Navigator
 
-Free, private, on-device check of a German service-charge statement (Nebenkostenabrechnung) for tenants in Germany. Enter the headline numbers and any doubtful line items, see the potentially disputable amount in euros with the legal basis for each finding, and generate a German objection letter (Einwendungen) to edit and send.
+Free on-device checker for German Nebenkostenabrechnung statements, with the disputable amount, legal citations and a German objection letter.
 
 🚀 **Live Interactive Demo:** [Launch App](https://nebenkosten.productbyronee.me)  
 🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
-## What it checks
+![Nebenkosten Navigator checker with statement findings and disputable amount](docs/preview-desktop.jpg)
 
-- Delivery deadline: statement within 12 months after the accounting period ends, § 556 Abs. 3 BGB, plus your 12-month objection deadline.
-- Non-allocable items: administration, repairs and maintenance, bank fees, vacancy costs, reserves, smoke-alarm purchase, against § 1 Abs. 2 and § 2 BetrKV.
-- Heating split: 50 to 70 percent by measured consumption, § 7 HeizkostenV, with the 15 percent cut under § 12 HeizkostenV when billing is not consumption-based.
-- Billed area versus real flat size, arithmetic of share minus advances versus amount demanded, and year-on-year item spikes over 20 percent.
-- Conservative disputable total, no double counting when a late statement already puts the whole back-payment in question.
+## Overview
 
-Orientation only, not legal advice.
+Free on-device checker for German Nebenkostenabrechnung statements, with the disputable amount, legal citations and a German objection letter.
 
-## Run locally
+## Who it is for
+
+Tenants in Germany who have received a service-charge statement and want to check it before paying or objecting.
+
+## Key Capabilities
+
+- Delivery deadline check, statement within 12 months after the accounting period ends, § 556 Abs. 3 BGB, plus your 12-month objection deadline
+- Non-allocable items such as administration, repairs, bank fees and vacancy costs, against § 1 Abs. 2 and § 2 BetrKV
+- Heating split check, 50 to 70 percent by measured consumption under § 7 HeizkostenV, with the 15 percent cut under § 12 HeizkostenV
+- Billed area versus real flat size, arithmetic checks, and year-on-year item spikes over 20 percent
+- Conservative disputable total with no double counting, and a German objection letter to edit and send
+- English by default with a German switcher, dark and light themes, reduced-motion support, and a draggable 3D apartment building whose floors light up with findings
+
+## Status and notes
+
+Orientation only, not legal advice. Rule sources: § 556 BGB and § 2 BetrKV on gesetze-im-internet.de, plus CONNY and Finanztip guides to checking service-charge statements.
+
+## Tech Stack
+
+HTML with JavaScript and CSS. No build step, no dependencies, no uploads. Input stays in browser local storage on your device.
+
+## Quickstart
 
 ```bash
+git clone https://github.com/roneemedhi/nebenkosten-navigator.git
+cd nebenkosten-navigator
 npm start
 # open http://localhost:4173
 npm test
 ```
 
-No build step, no dependencies, no payments, no uploads. Input stays in the browser local storage on the user's device. English by default with a German language switcher, dark and light themes, responsive phone, tablet and desktop layouts, reduced-motion support, and an original draggable 3D apartment building whose floors light up with findings.
+## Contributing
 
-Admin: includes https://auth.productbyronee.me/admin-check.js, admin account roneemedhi@gmail.com with full access and no payments, password only in Secure Vault and server-side salted hash, never in this repo.
-
-## Sources for the rules
-
-- § 556 BGB, https://www.gesetze-im-internet.de/bgb/__556.html
-- § 2 BetrKV, https://www.gesetze-im-internet.de/betrkv/__2.html
-- CONNY service-charge check guide, https://conny.de/en/rent/tenant-protection/service-charge-statement-check
-- Finanztip provider comparison, https://www.finanztip.de/nebenkostenabrechnung/
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first and keep changes focused. Never commit secrets or personal information.
 
 ## Licence
 
-MIT
+MIT, see [LICENSE](LICENSE).
