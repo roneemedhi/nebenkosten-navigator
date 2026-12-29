@@ -7,6 +7,8 @@ Free on-device checker for German Nebenkostenabrechnung statements, with the dis
 
 ![Nebenkosten Navigator checker with statement findings and disputable amount](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 Free on-device checker for German Nebenkostenabrechnung statements, with the disputable amount, legal citations and a German objection letter.
