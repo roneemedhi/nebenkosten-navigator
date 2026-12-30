@@ -36,3 +36,10 @@ test('empty input is clean', () => {
   assert.equal(r.disputable,0);
   assert.equal(r.findings.length,0);
 });
+
+import { readFileSync } from 'node:fs';
+test('theme contrast overrides and aria-pressed present', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(html.includes('id="theme-a11y-fix"'));
+  assert.ok(html.includes('aria-pressed'));
+});

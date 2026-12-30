@@ -11,6 +11,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='12' width='56' height='76' rx='8' fill='%23122a3a'/%3E%3Crect x='34' y='26' width='12' height='12' fill='%23ffb454'/%3E%3Crect x='54' y='26' width='12' height='12' fill='%237ee0c3'/%3E%3Crect x='34' y='48' width='12' height='12' fill='%237ee0c3'/%3E%3Crect x='54' y='48' width='12' height='12' fill='%23ff7a66'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="src/styles.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
+
+<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}
+.ghost.danger{color:#b93a2a}
+[data-theme="dark"] .ghost.danger{color:#ff9d8a}
+</style>
 </head>
 <body>
 <header class="navpill">
@@ -129,5 +134,33 @@
   <p>© Ronee Medhi · <a href="https://productbyronee.me/">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/">LinkedIn</a></p>
 </footer>
 <script type="module" src="src/app.js"></script>
+
+<script>
+/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
+(function(){
+  var btn=null,tries=0;
+  var timer=setInterval(function(){
+    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
+    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
+  },250);
+  function init(){
+  function isDark(){
+    var h=document.documentElement;
+    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
+    if(document.body.classList.contains('dark'))return true;
+    if(document.body.classList.contains('light'))return false;
+    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+    if(!m)return false;
+    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
+    return lum<0.35;
+  }
+  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
+  sync();
+  btn.addEventListener('click',function(){setTimeout(sync,60);});
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
+  }
+})();
+</script>
 </body>
 </html>
