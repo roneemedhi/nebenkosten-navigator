@@ -40,6 +40,9 @@ test('empty input is clean', () => {
 import { readFileSync } from 'node:fs';
 test('theme contrast overrides and aria-pressed present', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('id="theme-a11y-fix"'));
+  const css = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.ghost.danger'), 'theme contrast overrides in external CSS');
+  assert.ok(!/<style[\s>]/.test(html), 'no inline style block');
+  assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), 'no inline script');
   assert.ok(html.includes('aria-pressed'));
 });

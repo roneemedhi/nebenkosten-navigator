@@ -59,3 +59,30 @@ footer a{color:var(--ink);font-weight:700}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:44px}.navpill nav{display:none}.score-card{position:static;margin-top:10px}.item-row{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){body{font-size:1.05rem}h1{font-size:clamp(2.7rem,13vw,3.6rem)}.cta.small{display:none}.item-row{grid-template-columns:1fr}.finding{flex-direction:column;gap:6px}.panel{border-radius:20px}.navpill{gap:8px;padding:8px 10px}.brand{gap:7px;font-size:.92rem;min-width:0}.brandmark{width:22px;height:28px;flex:0 0 auto}.navtools{gap:6px;flex:0 0 auto}.chip{padding:8px 11px;min-height:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Theme contrast fixes moved out of index.html, 31 Dec 2026 */
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+.ghost.danger{color:#b93a2a}
+[data-theme="dark"] .ghost.danger{color:#ff9d8a}
+
+/* UI/UX and theme audit, 31 Dec 2026: overlap-free 320-2560px, both themes. */
+html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{min-width:0}
+img,canvas,svg,video{max-width:100%}
+p,li,td,th,span,b,strong,a,button,label{overflow-wrap:break-word}
+table{display:block;max-width:100%;overflow-x:auto}
+.navlinks a,.chip,button,select,input[type=search]{min-height:44px}
+.navlinks a{display:inline-flex;align-items:center;padding:6px 2px}
+.controls{align-items:center}
+.chips-wrap{margin-top:14px}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (max-width:760px){.wrap{padding:0 14px}.hero,.grid{grid-template-columns:1fr!important}.span4,.span6,.span8,.span12{grid-column:span 12!important}.kpis{grid-template-columns:1fr!important}h1{font-size:clamp(2rem,11vw,3rem)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr!important;padding:36px 0 48px}h1{font-size:clamp(2.4rem,13vw,4rem)}.navpill{flex-wrap:wrap;border-radius:24px}.navpill nav{flex-wrap:wrap}.score-card{position:static;margin-top:12px}}
+fieldset{min-width:0}input,select,textarea{max-width:100%}
+
+/* eyebrow contrast fix, 31 Dec 2026 */
+html[data-theme=light] .eyebrow{color:#0a5c4a}
+.brand,.navpill nav a{display:inline-flex;align-items:center;min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px}

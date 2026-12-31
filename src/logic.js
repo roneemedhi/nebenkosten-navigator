@@ -1,3 +1,5 @@
+// Numeric inputs are limited to 0 to 1,000,000 unless a tighter range is stated.
+export function clampNumber(value,min=0,max=1000000){const n=Number(value);return Math.min(max,Math.max(min,Number.isFinite(n)?n:min));}
 export const NON_ALLOCABLE = new Set(['admin','repair','bank','vacancy','reserve','smoke-alarm-purchase']);
 export function addMonths(dateStr, months){
   if(!dateStr) return null;
@@ -10,9 +12,9 @@ export function addMonths(dateStr, months){
 }
 export function fmtEUR(n){ return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0); }
 export function analyse(input){
-  const num=v=>Math.max(0,Number(v)||0);
+  const num=v=>clampNumber(v);
   const demanded=num(input.demanded), advances=num(input.advances), share=num(input.share);
-  const heating=num(input.heating), consumptionPct=Number(input.consumptionPct);
+  const heating=num(input.heating), consumptionPct=clampNumber(input.consumptionPct,0,100);
   const realArea=num(input.realArea), billedArea=num(input.billedArea);
   const items=Array.isArray(input.items)?input.items:[];
   const findings=[];

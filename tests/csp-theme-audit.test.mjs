@@ -1,0 +1,16 @@
+import assert from "node:assert";
+import { readFileSync, existsSync } from "node:fs";
+import { analyse, clampNumber } from "../src/logic.js";
+const html=readFileSync("index.html","utf8");
+assert.ok(html.includes('<script src="theme.js"></script>'));
+assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html),"no inline script");
+assert.ok(!/<style[\s>]/.test(html),"no inline style block");
+assert.ok(html.includes('id="clamp-note"')&&html.includes("1,000,000"));
+assert.ok((html.match(/max="1000000"/g)||[]).length>=6,"money/area inputs capped");
+const headers=readFileSync("_headers","utf8");
+assert.ok(headers.includes("script-src 'self' https://auth.productbyronee.me"));
+assert.ok(!/script-src[^;]*unsafe-inline/.test(headers));
+assert.equal(clampNumber(2000000),1000000);assert.equal(clampNumber(-1),0);
+const r=analyse({demanded:2000000,share:2000000,advances:0,heating:2000000,consumptionPct:500,consumptionBased:true,realArea:10,billedArea:2000000,items:[{category:"admin",amount:2000000,previous:0}]});
+assert.ok(Number.isFinite(r.disputable)&&r.disputable<=4000000,"clamped disputable "+r.disputable);
+console.log("nebenkosten csp/theme/clamp tests passed");

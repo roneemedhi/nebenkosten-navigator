@@ -25,15 +25,15 @@ function applyLang(){
   if(lastResult) render(lastResult, readInput());
 }
 $('langToggle').addEventListener('click',()=>{ lang = lang==='en'?'de':'en'; localStorage.setItem('nn-lang',lang); applyLang(); });
-$('themeToggle').addEventListener('click',()=>{ const d=document.documentElement; d.dataset.theme = d.dataset.theme==='dark'?'light':'dark'; localStorage.setItem('nn-theme',d.dataset.theme); });
-if(localStorage.getItem('nn-theme')) document.documentElement.dataset.theme=localStorage.getItem('nn-theme');
+function syncThemeButton(){const dark=document.documentElement.dataset.theme==='dark';const b=$('themeToggle');b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');}
+$('themeToggle').addEventListener('click',()=>{ const d=document.documentElement; d.dataset.theme = d.dataset.theme==='dark'?'light':'dark'; d.style.colorScheme=d.dataset.theme; localStorage.setItem('nn-theme',d.dataset.theme); syncThemeButton(); }); syncThemeButton();
 
 function addItem(data={}){
   const row=document.createElement('div'); row.className='item-row';
   row.innerHTML=`<label>${T[lang].itemLabel}<input class="i-label" type="text" placeholder="Hausverwaltung"></label>
   <label>${T[lang].itemCat}<select class="i-cat">${Object.entries(T[lang].cats).map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>
-  <label>${T[lang].itemAmt}<input class="i-amount" type="number" min="0" step="0.01" inputmode="decimal"></label>
-  <label>${T[lang].itemPrev}<input class="i-prev" type="number" min="0" step="0.01" inputmode="decimal"></label>
+  <label>${T[lang].itemAmt}<input class="i-amount" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
+  <label>${T[lang].itemPrev}<input class="i-prev" type="number" min="0" max="1000000" step="0.01" inputmode="decimal"></label>
   <button type="button" class="ghost i-remove">${T[lang].remove}</button>`;
   row.querySelector('.i-label').value=data.label||'';
   row.querySelector('.i-cat').value=data.category||'other';

@@ -9,13 +9,9 @@
 <meta property="og:description" content="Find the errors in your German service-charge statement before you pay. Free, no upload, no account.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='22' y='12' width='56' height='76' rx='8' fill='%23122a3a'/%3E%3Crect x='34' y='26' width='12' height='12' fill='%23ffb454'/%3E%3Crect x='54' y='26' width='12' height='12' fill='%237ee0c3'/%3E%3Crect x='34' y='48' width='12' height='12' fill='%237ee0c3'/%3E%3Crect x='54' y='48' width='12' height='12' fill='%23ff7a66'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="src/styles.css">
+<script src="theme.js"></script><link rel="stylesheet" href="src/styles.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 
-<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}
-.ghost.danger{color:#b93a2a}
-[data-theme="dark"] .ghost.danger{color:#ff9d8a}
-</style>
 </head>
 <body>
 <header class="navpill">
@@ -27,7 +23,7 @@
   </nav>
   <div class="navtools">
     <button id="langToggle" class="chip" type="button" aria-label="Switch language">DE</button>
-    <button id="themeToggle" class="chip" type="button" aria-label="Toggle dark or light theme">◐</button>
+    <button id="themeToggle" class="chip theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">◐</button>
     <a class="cta small" href="#check" data-i18n="navCta">Check mine, free</a>
   </div>
 </header>
@@ -68,16 +64,16 @@
         <div class="grid">
           <label><span data-i18n="periodEnd">Accounting period ends</span><input type="date" id="periodEnd"></label>
           <label><span data-i18n="received">Statement received on</span><input type="date" id="received"></label>
-          <label><span data-i18n="demanded">Back-payment demanded (€)</span><input type="number" id="demanded" min="0" step="0.01" inputmode="decimal" placeholder="640"></label>
-          <label><span data-i18n="share">Your total share (€)</span><input type="number" id="share" min="0" step="0.01" inputmode="decimal" placeholder="3120"></label>
-          <label><span data-i18n="advances">Advance payments made (€)</span><input type="number" id="advances" min="0" step="0.01" inputmode="decimal" placeholder="2400"></label>
-          <label><span data-i18n="heating">Heating and hot water share (€)</span><input type="number" id="heating" min="0" step="0.01" inputmode="decimal" placeholder="1180"></label>
+          <label><span data-i18n="demanded">Back-payment demanded (€)</span><input type="number" id="demanded" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="640"></label>
+          <label><span data-i18n="share">Your total share (€)</span><input type="number" id="share" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="3120"></label>
+          <label><span data-i18n="advances">Advance payments made (€)</span><input type="number" id="advances" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="2400"></label>
+          <label><span data-i18n="heating">Heating and hot water share (€)</span><input type="number" id="heating" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="1180"></label>
           <label><span data-i18n="consumptionPct">Heating billed by consumption (%)</span><input type="number" id="consumptionPct" min="0" max="100" step="1" inputmode="decimal" placeholder="70"></label>
           <label class="checkline"><input type="checkbox" id="consumptionBased" checked><span data-i18n="consumptionBased">Heating is billed by measured consumption</span></label>
-          <label><span data-i18n="realArea">Real flat size (m²)</span><input type="number" id="realArea" min="0" step="0.1" inputmode="decimal" placeholder="68"></label>
-          <label><span data-i18n="billedArea">Area used in the statement (m²)</span><input type="number" id="billedArea" min="0" step="0.1" inputmode="decimal" placeholder="68"></label>
+          <label><span data-i18n="realArea">Real flat size (m²)</span><input type="number" id="realArea" min="0" max="1000000" step="0.1" inputmode="decimal" placeholder="68"></label>
+          <label><span data-i18n="billedArea">Area used in the statement (m²)</span><input type="number" id="billedArea" min="0" max="1000000" step="0.1" inputmode="decimal" placeholder="68"></label>
         </div>
-      </fieldset>
+      <p class="muted" id="clamp-note">Amounts and areas are limited to 0 to 1,000,000, and the heating percentage to 0 to 100. Anything outside is limited to that range in the calculation, so a stray extra digit cannot inflate the disputable amount.</p></fieldset>
       <fieldset>
         <legend data-i18n="itemsLegend">Line items that look odd</legend>
         <p class="muted" data-i18n="itemsP">Add any item you doubt. Administration, repairs, bank fees, vacancy costs and reserves generally cannot be passed to tenants.</p>
@@ -135,32 +131,5 @@
 </footer>
 <script type="module" src="src/app.js"></script>
 
-<script>
-/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
-(function(){
-  var btn=null,tries=0;
-  var timer=setInterval(function(){
-    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
-    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
-  },250);
-  function init(){
-  function isDark(){
-    var h=document.documentElement;
-    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
-    if(document.body.classList.contains('dark'))return true;
-    if(document.body.classList.contains('light'))return false;
-    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
-    if(!m)return false;
-    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
-    return lum<0.35;
-  }
-  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
-  sync();
-  btn.addEventListener('click',function(){setTimeout(sync,60);});
-  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
-  }
-})();
-</script>
 </body>
 </html>
